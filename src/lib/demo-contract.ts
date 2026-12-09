@@ -59,7 +59,14 @@ function pdfFromJpeg(dataUrl: string): Blob {
   for (const offset of offsets.slice(1)) xref += `${String(offset).padStart(10, "0")} 00000 n \n`;
   const trailer = encoder.encode(`${xref}trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`);
   chunks.push(trailer);
-  return new Blob(chunks, { type: "application/pdf" });
+  const pdfBuffer = new ArrayBuffer(chunks.reduce((total, chunk) => total + chunk.length, 0));
+  const pdfBytes = new Uint8Array(pdfBuffer);
+  let cursor = 0;
+  for (const chunk of chunks) {
+    pdfBytes.set(chunk, cursor);
+    cursor += chunk.length;
+  }
+  return new Blob([pdfBuffer], { type: "application/pdf" });
 }
 
 export async function createDemoContractPdf({ locale, signerName, service, request, signature }: ContractOptions) {
