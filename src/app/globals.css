@@ -235,8 +235,7 @@ body{font-family:Inter,'Inter',sans-serif;color:var(--ink);background:#fafaf8}
 @media(max-width:760px){.topbar{height:62px}.topbar .brand-light .brand-logo{width:151px;height:36px}.mobile-nav:target{top:62px}html{scroll-padding-top:62px}.hero{height:auto}}
 
 /* Keep the sign-in link visible and tappable without opening the mobile menu. */
-.topbar .login-link,
-.mobile-nav a[href="/login"] {
+.topbar .login-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -254,50 +253,74 @@ body{font-family:Inter,'Inter',sans-serif;color:var(--ink);background:#fafaf8}
   transition: background-color .18s ease, box-shadow .18s ease;
 }
 @media (hover: hover) {
-  .topbar .login-link:hover,
-  .mobile-nav a[href="/login"]:hover {
+  .topbar .login-link:hover {
     background: #244bc2;
     box-shadow: 0 6px 16px #244bc245;
   }
 }
-.topbar .login-link:active,
-.mobile-nav a[href="/login"]:active {
+.topbar .login-link:active {
   background: #244bc2;
 }
-.topbar .login-link:focus-visible,
-.mobile-nav a[href="/login"]:focus-visible {
+.topbar .login-link:focus-visible {
   outline: 3px solid #244bc2;
   outline-offset: 3px;
 }
-@media (max-width: 900px) {
+
+.mobile-navigation { display: none; }
+@media (max-width: 980px) {
   .topbar nav { display: none; }
   .topbar .nav-actions { display: flex; margin-inline-start: auto; }
   .topbar .nav-actions > :not(.login-link) { display: none; }
   .topbar .login-link { padding-inline: 14px; }
+  .mobile-navigation { display: block; margin-inline-start: 8px; }
   .topbar .mobile-menu {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 44px;
     height: 44px;
-    margin-inline-start: 4px;
-    color: var(--navy);
-  }
-  .mobile-nav:target {
-    display: flex;
-    position: fixed;
-    top: 68px;
-    left: 0;
-    right: 0;
-    z-index: 19;
-    flex-direction: column;
-    gap: 17px;
-    padding: 18px 6%;
+    border: 1px solid var(--line);
+    border-radius: 8px;
     background: #fff;
-    box-shadow: 0 12px 20px #102a4310;
+    color: var(--navy);
+    cursor: pointer;
   }
-  .mobile-nav a { font-size: 13px; }
-}
-@media (max-width: 760px) {
-  .mobile-nav:target { top: 62px; }
+  .topbar .mobile-menu:focus-visible,
+  .mobile-nav a:focus-visible {
+    outline: 3px solid #244bc2;
+    outline-offset: 2px;
+  }
+  .topbar .mobile-nav:not([hidden]) {
+    display: grid;
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100vh - 72px);
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+    z-index: 1;
+    gap: 12px;
+    padding: 12px 5% 16px;
+    background: #fff;
+    border-top: 1px solid var(--line);
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 16px 26px #0b193024;
+  }
+  .mobile-nav-links { display: grid; }
+  .mobile-nav-links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 6px;
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .mobile-nav-links a:hover, .mobile-nav-links a:focus-visible { background: var(--paper); }
+  .mobile-nav-utilities { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .mobile-nav-locale { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-inline: 12px; }
+  .mobile-nav-locale > span { color: var(--muted); font-size: 13px; font-weight: 600; }
+  .mobile-nav-locale .language > button { min-height: 44px; }
+  .mobile-nav-locale .language-pop { position: static; margin-top: 4px; }
+  .mobile-nav-apply { width: 100%; }
 }
