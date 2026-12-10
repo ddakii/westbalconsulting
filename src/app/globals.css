@@ -233,3 +233,71 @@ body{font-family:Inter,'Inter',sans-serif;color:var(--ink);background:#fafaf8}
 @media(max-width:620px){.demo-contract-parties{grid-template-columns:1fr}.signature-canvas{height:105px}.demo-contract-card{padding:12px}}
 .topbar{height:68px}.topbar .brand-light .brand-logo{width:168px;height:42px;object-fit:contain;object-position:left center;border-radius:0}.topbar nav{gap:21px}.topbar nav a{font-size:10px}.topbar .nav-actions{gap:16px}html{scroll-padding-top:68px}.hero{height:min(690px,calc(100vh - 68px))}
 @media(max-width:760px){.topbar{height:62px}.topbar .brand-light .brand-logo{width:151px;height:36px}.mobile-nav:target{top:62px}html{scroll-padding-top:62px}.hero{height:auto}}
+
+/* Keep the sign-in link visible and tappable without opening the mobile menu. */
+.topbar .login-link,
+.mobile-nav a[href="/login"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px #0b193025;
+  transition: background-color .18s ease, box-shadow .18s ease;
+}
+@media (hover: hover) {
+  .topbar .login-link:hover,
+  .mobile-nav a[href="/login"]:hover {
+    background: #244bc2;
+    box-shadow: 0 6px 16px #244bc245;
+  }
+}
+.topbar .login-link:active,
+.mobile-nav a[href="/login"]:active {
+  background: #244bc2;
+}
+.topbar .login-link:focus-visible,
+.mobile-nav a[href="/login"]:focus-visible {
+  outline: 3px solid #244bc2;
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .topbar nav { display: none; }
+  .topbar .nav-actions { display: flex; margin-inline-start: auto; }
+  .topbar .nav-actions > :not(.login-link) { display: none; }
+  .topbar .login-link { padding-inline: 14px; }
+  .topbar .mobile-menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-inline-start: 4px;
+    color: var(--navy);
+  }
+  .mobile-nav:target {
+    display: flex;
+    position: fixed;
+    top: 68px;
+    left: 0;
+    right: 0;
+    z-index: 19;
+    flex-direction: column;
+    gap: 17px;
+    padding: 18px 6%;
+    background: #fff;
+    box-shadow: 0 12px 20px #102a4310;
+  }
+  .mobile-nav a { font-size: 13px; }
+}
+@media (max-width: 760px) {
+  .mobile-nav:target { top: 62px; }
+}
