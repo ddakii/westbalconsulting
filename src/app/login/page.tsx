@@ -7,7 +7,7 @@ import AuthForm from "@/components/AuthForm";
 import BrandLogo from "@/components/BrandLogo";
 
 export default async function LoginPage() {
-  const supabase = await createClient();
+  const supabase = await createClient({ readOnly: true });
   const { data: { user } } = await supabase.auth.getUser();
   if (user) {
     const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();

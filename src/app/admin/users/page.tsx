@@ -10,7 +10,7 @@ import { localeFrom } from "@/lib/i18n";
 export const dynamic = "force-dynamic";
 
 export default async function AdminUsersPage() {
-  const supabase = await createClient();
+  const supabase = await createClient({ readOnly: true });
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
   const { data: profile } = await supabase.from("profiles").select("role,first_name,last_name").eq("id", user.id).single();

@@ -20,7 +20,7 @@ const statusLabels: Record<string, Record<string, string>> = {
 
 export default async function AdminApplicationPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const supabase = await createClient();
+  const supabase = await createClient({ readOnly: true });
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 

@@ -17,7 +17,7 @@ const statusText: Record<string, Record<string, string>> = {
 };
 
 export default async function AdminPage() {
-  const supabase = await createClient();
+  const supabase = await createClient({ readOnly: true });
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
